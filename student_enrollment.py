@@ -76,16 +76,17 @@ class EnrollmentSystem:
     def drop_subject(self, student_id, subject_code):
         student_id = str(student_id).strip()
         subject_code = subject_code.strip().upper()
+
         if student_id not in self.students:
             raise ValueError("Student not found.")
-        
+
         student = self.students[student_id]
 
         for subject in student["subjects"]:
             if subject["code"] == subject_code:
                 student["subjects"].remove(subject)
                 return True
-            raise ValueError("Subject enrollment not found.")
+        raise ValueError("Subject not found in student's enrollment.")
 
 
 def main():
