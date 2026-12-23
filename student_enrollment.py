@@ -73,37 +73,6 @@ class EnrollmentSystem:
 
         return True
 
-    def drop_subject(self, student_id, subject_code):
-        student_id = str(student_id).strip()
-        subject_code = subject_code.strip().upper()
-
-        if student_id not in self.students:
-            raise ValueError("Student not found.")
-
-        student = self.students[student_id]
-
-        for subject in student["subjects"]:
-            if subject["code"] == subject_code:
-                student["subjects"].remove(subject)
-                return True
-        raise ValueError("Subject not found in student's enrollment.")
-
-    def search_student(self, query):
-        query = str(query).strip().lower()
-
-        results = []
-
-        for student_id, student in self.students.items():
-            if (
-                query in student_id.lower()
-                or query in student["name"].lower()
-            ):
-                results.append({
-                    "student_id": student_id,
-                    **student
-                })
-
-        return results
 
 
 def main():
@@ -151,23 +120,6 @@ def main():
                 units = float(input("Units: "))
                 system.enroll_student(student_id, code, name, units)
                 print("Student enrolled successfully!")
-
-            elif choice == "4":
-                student_id = input("Student ID: ")
-                code = input("Subject code to drop: ")
-                system.drop_subject(student_id, code)
-                print("Subject dropped successfully!")
-
-            elif choice == "5":
-                query = input("Enter student ID or name: ")
-
-                results = system.search_student(query)
-
-                if not results:
-                    print("No matching student found.")
-                else:
-                    for student in results:
-                        print(f'{student["id"]} | {student["name"]} | 'f'{student["course"]} | Year {student["year_level"]}')
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
