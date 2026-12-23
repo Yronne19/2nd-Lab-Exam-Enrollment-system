@@ -161,6 +161,23 @@ def main():
                 else:
                     for student in results:
                         print(f'{student["id"]} | {student["name"]} | 'f'{student["course"]} | Year {student["year_level"]}')
+
+            elif choice == "6":
+                student_id = input("Enter student ID: ")
+
+                summary = system.view_enrollment_summary(student_id)
+
+                print("\nSTUDENT ENROLLMENT SUMMARY")
+                print("Student:", summary["student_name"])
+                print("Student ID:", summary["student_id"])
+
+                if not summary["subjects"]:
+                    print("No enrolled subjects.")
+                else:
+                    for subject in summary["subjects"]:
+                        print(f'{subject["code"]} | {subject["name"]} | 'f'{subject["units"]} units')
+                print("Total Units:", summary["total_units"])
+
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
