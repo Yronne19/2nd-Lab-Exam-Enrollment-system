@@ -44,6 +44,36 @@ class EnrollmentSystem:
             )
         ]
 
+    
+    def enroll_student(self, student_id, subject_code, subject_name, units):
+        student_id = str(student_id).strip()
+        subject_code = subject_code.strip().upper()
+        subject_name = subject_name.strip().title()
+
+        if student_id not in self.students:
+            raise ValueError("Student not found.")
+
+        if not subject_code or not subject_name:
+            raise ValueError("Subject information is required.")
+
+        if units <= 0:
+            raise ValueError("Units must be greater than zero.")
+
+        student = self.students[student_id]
+
+        for subject in student["subjects"]:
+            if subject["code"] == subject_code:
+                raise ValueError("Student is already enrolled in this subject.")
+
+        student["subjects"].append({
+            "code": subject_code,
+            "name": subject_name,
+            "units": units
+        })
+
+        return True
+
+
 
 def main():
     system = EnrollmentSystem()
@@ -81,6 +111,13 @@ def main():
                     for student in students:
                         print(
                             f'{student["id"]} | 'f'{student["name"]} | 'f'{student["course"]} | ' f'Year {student["year_level"]}')
+            elif choice == "3":
+                student_id = input("Student ID: ")
+                code = input("Subject code: ")
+                name = input("Subject name: ")
+                units = float(input("Units: "))
+                system.enroll_student(student_id, code, name, units)
+                print("Student enrolled successfully!")
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
