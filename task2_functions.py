@@ -61,6 +61,9 @@ def format_name(raw):
 
 
 def student_id(last, first, year, number):
+    last = last.strip()
+    first = first.strip()
+
     year_part = str(year)[-2:]
     initials = last[0].upper() + first[0].upper()
     number_part = str(number).zfill(4)
