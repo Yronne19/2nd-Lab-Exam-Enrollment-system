@@ -105,6 +105,29 @@ class EnrollmentSystem:
 
         return results
 
+    
+    def view_enrollment_summary(self, student_id):
+        student_id = str(student_id).strip()
+
+        if student_id not in self.students:
+            raise ValueError("Student not found.")
+
+        student = self.students[student_id]
+        subjects = student["subjects"]
+
+        total_units = 0
+
+        for subject in subjects:
+            total_units += subject["units"]
+
+        return {
+            "student_id": student_id,
+            "student_name": student["name"],
+            "subjects": subjects.copy(),
+            "total_units": total_units
+        }
+
+
 
 def main():
     system = EnrollmentSystem()
@@ -168,6 +191,24 @@ def main():
                 else:
                     for student in results:
                         print(f'{student["id"]} | {student["name"]} | 'f'{student["course"]} | Year {student["year_level"]}')
+
+            elif choice == "6":
+                student_id = input("Enter student ID: ")
+
+                summary = system.view_enrollment_summary(student_id)
+
+                print("\nSTUDENT ENROLLMENT SUMMARY")
+                print("Student:", summary["student_name"])
+                print("Student ID:", summary["student_id"])
+
+                if not summary["subjects"]:
+                    print("No enrolled subjects.")
+                else:
+                    for subject in summary["subjects"]:
+                        print(f'{subject["code"]} | {subject["name"]} | 'f'{subject["units"]} units')
+
+                print("Total Units:", summary["total_units"])
+                    
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
