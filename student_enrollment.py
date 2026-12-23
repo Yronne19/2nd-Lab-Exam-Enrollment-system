@@ -157,7 +157,18 @@ def main():
                 code = input("Subject code to drop: ")
                 system.drop_subject(student_id, code)
                 print("Subject dropped successfully!")
-            
+
+            elif choice == "5":
+                query = input("Enter student ID or name: ")
+
+                results = system.search_student(query)
+
+                if not results:
+                    print("No matching student found.")
+                else:
+                    for student in results:
+                        print(f'{student["id"]} | {student["name"]} | 'f'{student["course"]} | Year {student["year_level"]}')
+                        
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
