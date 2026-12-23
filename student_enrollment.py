@@ -44,6 +44,7 @@ class EnrollmentSystem:
             )
         ]
 
+
 def main():
     system = EnrollmentSystem()
 
@@ -80,6 +81,13 @@ def main():
                     for student in students:
                         print(
                             f'{student["id"]} | 'f'{student["name"]} | 'f'{student["course"]} | ' f'Year {student["year_level"]}')
+            elif choice == "3":
+                student_id = input("Student ID: ")
+                code = input("Subject code: ")
+                name = input("Subject name: ")
+                units = float(input("Units: "))
+                system.enroll_student(student_id, code, name, units)
+                print("Student enrolled successfully!")
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
