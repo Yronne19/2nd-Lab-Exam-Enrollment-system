@@ -34,15 +34,6 @@ class EnrollmentSystem:
             "subjects": []
         }
         return self.students[student_id].copy()
-    
-    def view_all_students(self):
-        return [
-            {key: value for key, value in student.items() if key != "subjects"}
-            for student in sorted(
-                self.students.values(),
-                key=lambda item: (item["name"], item["id"])
-            )
-        ]
 
     
     def enroll_student(self, student_id, subject_code, subject_name, units):
@@ -101,16 +92,7 @@ def main():
                 year_level = int(input("Year Level: "))
 
                 system.add_student(student_id, name, course, year_level)
-            elif choice == "2":
-                students = system.view_all_students()
-
-                if not students:
-                    print("No students registered.")
-                else:
-                    print("\n--- STUDENT LIST ---")
-                    for student in students:
-                        print(
-                            f'{student["id"]} | 'f'{student["name"]} | 'f'{student["course"]} | ' f'Year {student["year_level"]}')
+                
             elif choice == "3":
                 student_id = input("Student ID: ")
                 code = input("Subject code: ")
