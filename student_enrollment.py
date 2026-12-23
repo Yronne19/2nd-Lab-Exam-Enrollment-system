@@ -73,6 +73,19 @@ class EnrollmentSystem:
 
         return True
 
+    def drop_subject(self, student_id, subject_code):
+        student_id = str(student_id).strip()
+        subject_code = subject_code.strip().upper()
+        if student_id not in self.students:
+            raise ValueError("Student not found.")
+        
+        student = self.students[student_id]
+
+        for subject in student["subjects"]:
+            if subject["code"] == subject_code:
+                student["subjects"].remove(subject)
+                return True
+            raise ValueError("Subject enrollment not found.")
 
 
 def main():
@@ -101,6 +114,7 @@ def main():
                 year_level = int(input("Year Level: "))
 
                 system.add_student(student_id, name, course, year_level)
+            
             elif choice == "2":
                 students = system.view_all_students()
 
@@ -111,6 +125,7 @@ def main():
                     for student in students:
                         print(
                             f'{student["id"]} | 'f'{student["name"]} | 'f'{student["course"]} | ' f'Year {student["year_level"]}')
+            
             elif choice == "3":
                 student_id = input("Student ID: ")
                 code = input("Subject code: ")
@@ -118,6 +133,13 @@ def main():
                 units = float(input("Units: "))
                 system.enroll_student(student_id, code, name, units)
                 print("Student enrolled successfully!")
+
+            elif choice == "4":
+                student_id = input("Student ID: ")
+                code = input("Subject code to drop: ")
+                system.drop_subject(student_id, code)
+                print("Subject dropped successfully!")
+            
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
