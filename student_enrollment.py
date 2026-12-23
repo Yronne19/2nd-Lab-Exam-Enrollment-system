@@ -34,7 +34,7 @@ class EnrollmentSystem:
             "subjects": []
         }
         return self.students[student_id].copy()
-
+    
     def view_all_students(self):
         return [
             {key: value for key, value in student.items() if key != "subjects"}
@@ -43,6 +43,67 @@ class EnrollmentSystem:
                 key=lambda item: (item["name"], item["id"])
             )
         ]
+
+    
+    def enroll_student(self, student_id, subject_code, subject_name, units):
+        student_id = str(student_id).strip()
+        subject_code = subject_code.strip().upper()
+        subject_name = subject_name.strip().title()
+
+        if student_id not in self.students:
+            raise ValueError("Student not found.")
+
+        if not subject_code or not subject_name:
+            raise ValueError("Subject information is required.")
+
+        if units <= 0:
+            raise ValueError("Units must be greater than zero.")
+
+        student = self.students[student_id]
+
+        for subject in student["subjects"]:
+            if subject["code"] == subject_code:
+                raise ValueError("Student is already enrolled in this subject.")
+
+        student["subjects"].append({
+            "code": subject_code,
+            "name": subject_name,
+            "units": units
+        })
+
+        return True
+
+    def drop_subject(self, student_id, subject_code):
+        student_id = str(student_id).strip()
+        subject_code = subject_code.strip().upper()
+
+        if student_id not in self.students:
+            raise ValueError("Student not found.")
+
+        student = self.students[student_id]
+
+        for subject in student["subjects"]:
+            if subject["code"] == subject_code:
+                student["subjects"].remove(subject)
+                return True
+        raise ValueError("Subject not found in student's enrollment.")
+
+    def search_student(self, query):
+        query = str(query).strip().lower()
+
+        results = []
+
+        for student_id, student in self.students.items():
+            if (
+                query in student_id.lower()
+                or query in student["name"].lower()
+            ):
+                results.append({
+                    "student_id": student_id,
+                    **student
+                })
+
+        return results
 
 
 def main():
@@ -71,6 +132,7 @@ def main():
                 year_level = int(input("Year Level: "))
 
                 system.add_student(student_id, name, course, year_level)
+            
             elif choice == "2":
                 students = system.view_all_students()
 
@@ -81,6 +143,7 @@ def main():
                     for student in students:
                         print(
                             f'{student["id"]} | 'f'{student["name"]} | 'f'{student["course"]} | ' f'Year {student["year_level"]}')
+            
             elif choice == "3":
                 student_id = input("Student ID: ")
                 code = input("Subject code: ")
@@ -88,6 +151,23 @@ def main():
                 units = float(input("Units: "))
                 system.enroll_student(student_id, code, name, units)
                 print("Student enrolled successfully!")
+
+            elif choice == "4":
+                student_id = input("Student ID: ")
+                code = input("Subject code to drop: ")
+                system.drop_subject(student_id, code)
+                print("Subject dropped successfully!")
+
+            elif choice == "5":
+                query = input("Enter student ID or name: ")
+
+                results = system.search_student(query)
+
+                if not results:
+                    print("No matching student found.")
+                else:
+                    for student in results:
+                        print(f'{student["id"]} | {student["name"]} | 'f'{student["course"]} | Year {student["year_level"]}')
             elif choice == "7":
                 print("Thank you for using the system!")
                 break
