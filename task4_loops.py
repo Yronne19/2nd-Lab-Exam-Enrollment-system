@@ -41,3 +41,81 @@
 # RULE: never put text inside input(). The tests type the commands for you and compare your printed lines.
 
 # TODO: write your program below
+sections = {}
+
+while True:
+    command = input().strip()
+
+    if command == "":
+        continue
+
+    parts = command.split()
+    action = parts[0].upper()
+
+    if action == "QUIT":
+        print("Goodbye")
+        break
+
+    elif action == "ENROLL":
+        if len(parts) < 3:
+            print("Missing details")
+            continue
+
+        section = parts[1].upper()
+        name = " ".join(parts[2:]).title()
+
+        if section not in sections:
+            sections[section] = []
+
+        if name in sections[section]:
+            print("Already enrolled:", name)
+
+        elif len(sections[section]) >= 3:
+            print("Section", section, "is full")
+
+        else:
+            sections[section].append(name)
+            print("Enrolled:", name, "in", section)
+
+    elif action == "DROP":
+        if len(parts) < 3:
+            print("Missing details")
+            continue
+
+        section = parts[1].upper()
+        name = " ".join(parts[2:]).title()
+
+        if section in sections and name in sections[section]:
+            sections[section].remove(name)
+            print("Dropped:", name, "from", section)
+
+        else:
+            print("Not found:", name, "in", section)
+
+    elif action == "LIST":
+        if len(parts) < 2:
+            print("Missing details")
+            continue
+
+        section = parts[1].upper()
+
+        if section not in sections:
+            sections[section] = []
+
+        names = sorted(sections[section])
+
+        if len(names) == 0:
+            print(section + " (0/3): empty")
+        else:
+            print(section + " (" + str(len(names)) + "/3): " + ", ".join(names))
+
+    elif action == "COUNT":
+        total = 0
+
+        for section in sections:
+            total += len(sections[section])
+
+        print("Total enrolled:", total)
+
+    else:
+        print("Unknown command:", action)
