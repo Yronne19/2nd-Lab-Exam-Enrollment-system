@@ -88,6 +88,23 @@ class EnrollmentSystem:
                 return True
         raise ValueError("Subject not found in student's enrollment.")
 
+    def search_student(self, query):
+        query = str(query).strip().lower()
+
+        results = []
+
+        for student_id, student in self.students.items():
+            if (
+                query in student_id.lower()
+                or query in student["name"].lower()
+            ):
+                results.append({
+                    "student_id": student_id,
+                    **student
+                })
+
+        return results
+
 
 def main():
     system = EnrollmentSystem()
