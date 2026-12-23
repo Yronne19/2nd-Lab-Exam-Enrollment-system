@@ -44,6 +44,37 @@ class EnrollmentSystem:
             )
         ]
 
+    def drop_subject(self, student_id, subject_code):
+        student_id = str(student_id).strip()
+        subject_code = subject_code.strip().upper()
+
+        if student_id not in self.students:
+            raise ValueError("Student not found.")
+
+        student = self.students[student_id]
+
+        for subject in student["subjects"]:
+            if subject["code"] == subject_code:
+                student["subjects"].remove(subject)
+                return True
+        raise ValueError("Subject not found in student's enrollment.")
+
+    def search_student(self, query):
+        query = str(query).strip().lower()
+
+        results = []
+
+        for student_id, student in self.students.items():
+            if (
+                query in student_id.lower()
+                or query in student["name"].lower()
+            ):
+                results.append({
+                    "student_id": student_id,
+                    **student
+                })
+
+        return results
     
     def enroll_student(self, student_id, subject_code, subject_name, units):
         student_id = str(student_id).strip()
